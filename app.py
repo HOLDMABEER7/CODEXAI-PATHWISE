@@ -22,7 +22,7 @@ from pathlib import Path
 from statistics import median
 from urllib.parse import parse_qs
 from wsgiref.simple_server import make_server
-
+# AlgoTrail Python backend and SQLite tracker
 # name, reference difficulty, direct prerequisites and a practice objective.
 TOPICS = {
     "arrays": ("Arrays", 800, [], "Trace index boundaries and handle empty ranges."),
