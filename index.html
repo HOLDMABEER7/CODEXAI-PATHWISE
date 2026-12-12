@@ -1,0 +1,667 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pathwise · Competitive programming coach</title></head><body style="margin:0;background:#f7f8fb"><style id="pw-style">#pathwise{--ink:#1c2035;--sub:#62677e;--line:#e4e5ef;--bg:#f7f8fc;--white:#fff;--accent:#6245d9;--soft:#f0edff;--mint:#e2f7f1;--green:#14795c;--peach:#fff1df;--orange:#aa5917;color-scheme:light;display:block;background:var(--bg);color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.012em;min-width:0;container-type:inline-size}
+#pathwise *{box-sizing:border-box}
+#pathwise [hidden]{display:none!important}
+#pathwise .limit{width:92%;max-width:1180px;margin:auto}
+#pathwise header{background:var(--white);border-bottom:1px solid var(--line)}
+#pathwise header .limit,#pathwise nav,#pathwise .row,#pathwise .group,#pathwise .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#pathwise header .limit,#pathwise .row{justify-content:space-between}
+#pathwise .brand{font-size:24px;letter-spacing:-1.1px;font-weight:770;gap:9px}
+#pathwise .brand b{background:linear-gradient(140deg,#9171ff,#5236ce);color:white;line-height:33px;width:33px;border-radius:10px;text-align:center;font-size:25px}
+#pathwise button,#pathwise select,#pathwise input,#pathwise textarea{font:inherit;letter-spacing:inherit;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:9px;min-width:0;padding:9px 13px}
+#pathwise button,#pathwise select{cursor:pointer;font-weight:550;font-size:14px;transition:background .16s,color .16s}
+#pathwise button:hover{color:var(--accent);background:var(--soft)}
+#pathwise button:focus-visible,#pathwise input:focus-visible,#pathwise select:focus-visible{outline:3px solid #9673fa;outline-offset:2px}
+#pathwise .solid{background:#6547df;border-color:#6547df;color:white;box-shadow:0 3px 6px #5530c522;padding-inline:17px}
+#pathwise .solid:hover{background:#5232c7;color:white}
+#pathwise .link,#pathwise nav button{color:var(--accent);background:none;border:0;padding:5px 0}
+#pathwise .link:hover{text-decoration:underline}
+#pathwise nav{gap:28px}
+#pathwise nav button{color:var(--sub);padding:24px 0 21px;border-bottom:3px solid transparent;border-radius:0}
+#pathwise nav .active{color:var(--accent);border-color:var(--accent)}
+#pathwise #pwprofile{border:none;background:var(--soft);color:var(--accent);border-radius:24px;padding:8px 14px}
+#pathwise main{display:grid;gap:21px;grid-template-columns:minmax(0,1fr);padding:33px 0 20px}
+#pathwise h1,#pathwise h2,#pathwise h3{margin:0;color:var(--ink);line-height:1.24;font-weight:690;letter-spacing:-.03em}
+#pathwise h1{font-size:31px}
+#pathwise h2{font-size:19px}
+#pathwise h3{margin:20px 0 8px;font-size:17px}
+#pathwise p{margin:14px 0;color:var(--sub);font-size:15px;line-height:1.6}
+#pathwise small{display:block;color:var(--sub);font-size:13px;font-weight:450}
+#pathwise .duo{display:grid;grid-template-columns:1.27fr 1fr;gap:21px}
+#pathwise section{min-width:0;padding:23px 25px;background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 7px #373e7405}
+#pathwise .hero{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;padding:29px 32px;min-height:288px;background:#f0edff;color:#252144}
+#pathwise .art{position:absolute;z-index:-1;inset:0 0 0 auto;width:75%;height:100%}
+#pathwise .art svg{height:100%;width:100%}
+#pathwise .art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f0edff,transparent 42%)}
+#pathwise .copy{width:66%;max-width:358px}
+#pathwise .eyebrow{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:1.55px;color:#6345cf}
+#pathwise .hero h2{font-size:clamp(29px,3.3cqw,40px);margin:10px 0 6px;color:#211b40;line-height:1.1;overflow-wrap:anywhere}
+#pathwise .hero p{color:#514b70;max-width:315px;margin:10px 0 13px;font-size:16px;line-height:1.45}
+#pathwise .hero .link{color:#5538bf;text-shadow:0 0 7px #f0edff}
+#pathwise .meta{font-size:14px;color:#4f4a68;font-weight:550;margin:0 0 24px}
+#pathwise .score{font-size:34px;letter-spacing:-1.3px;font-weight:700;display:flex;align-items:center;gap:12px;margin:4px auto 12px}
+#pathwise .pill{font-weight:550;font-size:12px;letter-spacing:0;color:var(--sub);background:var(--bg);padding:4px 10px;border-radius:18px}
+#pathwise .success,#pathwise .Mastered .pill,#pathwise .s0{color:var(--green);background:var(--mint)}
+#pathwise .amber,#pathwise .s3{color:var(--orange);background:var(--peach)}
+#pathwise .plot{position:relative;height:108px;margin:14px 10px 30px 42px}
+#pathwise .plot svg{width:100%;height:100%;overflow:visible;position:absolute;inset:0}
+#pathwise .gridline{position:absolute;height:1px;border-top:1px dashed var(--line);width:100%}
+#pathwise .gridline small{position:absolute;right:calc(100% + 9px);transform:translateY(-50%);font-size:12px}
+#pathwise .tick{position:absolute;top:calc(100% + 10px);width:100%;display:flex;justify-content:space-between;gap:5px}
+#pathwise .tick small{font-size:12px}
+#pathwise .end{display:block;position:absolute;right:0;transform:translate(50%,-50%);width:12px;height:12px;background:#7656ec;border:2px solid white;border-radius:50%;box-shadow:0 0 0 4px #7656ec26}
+#pathwise .metrics,#pathwise .facts{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}
+#pathwise .metrics>div{display:flex;gap:16px;align-items:center;padding:0 12%;border-left:1px solid var(--line)}
+#pathwise .metrics>div:first-child{border:none}
+#pathwise .metrics strong{display:block;font-size:24px;letter-spacing:-.7px;margin-top:2px;line-height:1.22}
+#pathwise .symbol,#pathwise .mark{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font:600 24px/1 system-ui;flex:none}
+#pathwise .s1,#pathwise .Current .pill{background:var(--soft);color:var(--accent)}
+#pathwise .s2{background:#e6f1ff;color:#2968c8}
+#pathwise .topics,#pathwise .steps{margin-top:12px}
+#pathwise .step,#pathwise .topic{display:grid;text-align:left;align-items:center;gap:14px;width:100%;border:0;background:none;border-radius:8px;padding:12px 6px;grid-template-columns:auto minmax(0,1fr) auto}
+#pathwise .step{position:relative;font-size:15px}
+#pathwise .mark{background:var(--bg);width:31px;height:31px;border-radius:50%;font:600 14px system-ui;color:var(--sub)}
+#pathwise .step:not(:last-child) .mark:after{content:"";position:absolute;left:21px;top:calc(50% + 17px);height:calc(100% - 33px);border-left:2px dashed var(--line)}
+#pathwise .Mastered .mark{background:#23a681;color:white}
+#pathwise .Current .mark{background:#7354ee;color:white;box-shadow:0 0 0 5px #815cff21}
+#pathwise .Current{color:var(--accent)}
+#pathwise .topic{grid-template-columns:minmax(0,1.1fr) minmax(54px,1fr) 42px;font-size:14px;padding:14px 0}
+#pathwise .topic b{text-align:right}
+#pathwise .track{display:block;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+#pathwise .track i{display:block;height:100%;background:linear-gradient(90deg,#9277ff,#7054e2);border-radius:inherit}
+#pathwise .scroll{overflow:auto;max-width:100%}
+#pathwise .map{position:relative;width:1034px;height:540px;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/16px 16px}
+#pathwise .node{position:absolute;width:170px;height:64px;padding:5px;border-radius:12px}
+#pathwise .route{border:2px solid #8a70ec}
+#pathwise .now{background:var(--soft);color:var(--accent)}
+#pathwise table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
+#pathwise th,#pathwise td{text-align:left;border-bottom:1px solid var(--line);padding:11px 9px;overflow-wrap:break-word}
+#pathwise .scroll table{min-width:820px}
+#pathwise td:first-child{max-width:200px;overflow-wrap:anywhere}
+#pathwise th{font-weight:570;color:var(--sub)}
+#pathwise footer{padding:4px 0 25px}
+#pathwise dialog{width:min(94%,540px);max-width:94%;max-height:90vh;overflow:auto;background:var(--white);color:var(--ink);padding:24px;border:1px solid var(--line);border-radius:18px;box-shadow:0 15px 70px #1f204a35}
+#pathwise dialog::backdrop{background:#16143170;backdrop-filter:blur(3px)}
+#pathwise label{display:grid;gap:5px;font-size:14px;font-weight:570;margin-top:14px;min-width:0}
+#pathwise .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#pathwise .case{display:grid;grid-template-columns:1fr 105px;align-items:center}
+#pathwise code{color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+#pathwise .check{display:flex;align-items:center}
+#pathwise .check input{width:16px;height:16px;accent-color:#6749e4}
+#pathwise input,#pathwise textarea,#pathwise label select{width:100%;font-weight:400;font-size:16px;max-width:100%}
+#pathwise .bottom{margin-top:22px;justify-content:flex-end}
+#pathwise .facts{gap:8px;background:var(--bg);padding:12px;border-radius:10px}
+#pathwise .notice{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:10px;padding:10px 16px;font-size:14px}
+#pathwise .error{color:var(--orange);margin-top:9px}
+#pathwise summary{margin:10px 0;cursor:pointer}
+@container(max-width:1050px){
+ #pathwise .metrics>div{padding:0 7%;gap:10px}
+ #pathwise .hero{padding:22px}#pathwise .copy{width:72%}
+ #pathwise .duo,#pathwise main{gap:16px}#pathwise section{padding:20px}
+ #pathwise .hero .group{gap:10px}#pathwise .hero .link{background:#f0edffcb;border-radius:4px}
+ #pathwise .art{width:70%}#pathwise .art:after{background:linear-gradient(90deg,#f0edff 6%,transparent 65%)}
+ #pathwise nav{gap:18px}
+}
+@container(max-width:870px){
+ #pathwise .duo{grid-template-columns:minmax(0,1fr)}
+ #pathwise .limit{width:94%}
+ #pathwise .hero{padding:27px;min-height:273px}
+ #pathwise .metrics{grid-template-columns:1fr 1fr;gap:18px 0}
+ #pathwise .metrics>div:nth-child(3){border:0}
+ #pathwise .art{width:78%}
+ #pathwise nav{order:3;flex:0 0 100%;justify-content:space-between;gap:8px}
+ #pathwise header .limit{padding-top:15px}#pathwise nav button{padding:8px 0 13px}
+ #pathwise h1{font-size:27px}#pathwise main{padding-top:22px}
+}
+@container(max-width:550px){
+ #pathwise .title{align-items:start;flex-direction:column}
+ #pathwise .group{gap:7px}#pathwise button{padding:9px 10px}
+ #pathwise .hero{padding:23px 20px 118px}#pathwise .hero h2{font-size:30px}
+ #pathwise .copy{width:100%}
+ #pathwise .art{width:100%;height:65%;top:auto}
+ #pathwise .art:after{background:linear-gradient(#f0edff,transparent 40%),linear-gradient(90deg,#f0edff 0,transparent 82%)}
+ #pathwise .hero .meta{margin-bottom:12px}
+ #pathwise .hero .link{background:#f0edffdd;padding:7px}
+ #pathwise .symbol{width:33px;height:33px;border-radius:10px;font-size:19px}
+ #pathwise .metrics strong{font-size:20px}
+ #pathwise small,#pathwise .pill{font-size:12px}
+ #pathwise .topic,#pathwise .step{gap:9px;font-size:14px}
+ #pathwise .facts{grid-template-columns:1fr 1fr}
+ #pathwise .pair{grid-template-columns:1fr}#pathwise .step .pill{padding:4px 7px}
+ #pathwise section{padding:17px}#pathwise nav button{font-size:12px}
+ #pathwise .brand{font-size:21px}
+ #pathwise dialog{padding:17px}
+}
+@container(max-width:365px){
+ #pathwise nav{display:grid;grid-template-columns:1fr 1fr}
+ #pathwise .symbol{display:none}
+ #pathwise .tick small:nth-child(2){display:none}
+ #pathwise .title .solid{padding:9px}
+ #pathwise .hero{padding-left:14px;padding-right:14px}
+}
+@media(prefers-color-scheme:dark){
+ #pathwise{--bg:#131421;--white:#1c1e30;--ink:#f4f4ff;--sub:#bbbdd4;--line:#34384d;--soft:#332c57;--accent:#bfacff;--green:#68dab6;--mint:#143c39;--orange:#ffc685;--peach:#423329;color-scheme:dark}
+}</style>
+<div id="pathwise">
+ <header><div class="limit"><div class="brand"><b aria-hidden="true">Λ</b>Pathwise</div>
+ <nav aria-label="Primary"></nav><button id="pwprofile" data-cmd="profile">Demo profile</button></div></header>
+ <main class="limit"></main>
+ <footer class="limit row"><small></small><div class="group"><button class="link" data-cmd="method">How it works</button><button class="link" data-cmd="save">Download app</button></div></footer>
+ <dialog aria-labelledby="pw-dialog"></dialog>
+ </div>
+<script>
+function trainingModel(){
+ const DAY=86400000
+ const topics=[
+  ['Arrays',800,[],'Count positions strictly larger than both neighbours, ignoring endpoints.'],
+  ['Recursion',1100,[0],'Split a sequence in half, giving any extra element to the right. A single value scores itself. For a longer sequence, its score is twice the score of the left half plus the score of the right half. Find the total score.'],
+  ['Memoization',1300,[1],'Starting at 0, take steps of size 1, 3 or 4. Count the ordered ways to reach the given number exactly.'],
+  ['Dynamic programming',1500,[2],'Find the largest sum of a subset of non-adjacent positions in this sequence.'],
+  ['Sorting',900,[0],'Sort the values in descending order. Return the third score, keeping repeated entries.'],
+  ['Binary search',1200,[4],'Split the sequence into three nonempty contiguous groups. Minimize the largest group sum. Return that minimum.'],
+  ['Two pointers',1100,[4],'Count index pairs i < j whose values sum to at most 19.'],
+  ['Sliding window',1300,[6],'Find the longest contiguous block with at most two distinct numbers. Return its length.'],
+  ['Prefix sums',1000,[0],'Find the sum of all prefix sums, including the full sequence.'],
+  ['Trees',1300,[1],'These are the parents of vertices 2 through n. Vertex 1 is the root. Find the greatest number of edges from the root to any leaf.'],
+  ['Tree DP',1800,[3,9],'These weights belong to nodes 1 through n. Node i > 1 has parent floor(i/2). Return the maximum weight of a subset containing no parent-child pair.'],
+  ['Graph traversal',1300,[1],'Each value at position i is the only outgoing destination of vertex i. Starting from vertex 1, how many distinct vertices can you visit? Indices start at 1.'],
+  ['Hash maps',1000,[0],'Count pairs of different indices i < j whose values are equal.'],
+  ['Greedy algorithms',1200,[4],'Each number is the start of a booking lasting four units. How many bookings can you accept without overlap? A new booking may start when another ends.'],
+  ['Range queries',1600,[8,9],'Find the maximum in every contiguous block of four numbers. Report the sum of those maxima.'],
+  ['Shortest paths',1600,[11,13],'Going from node 1 to n+1, move one or two nodes forward. For a one-step move from i, pay value i. A two-step move always costs 12. Find the minimum total cost.']
+ ]
+ const ids=topics.map((_,i)=>i),name=i=>topics[i][0],level=i=>topics[i][1],parents=i=>topics[i][2]
+ const avg=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null
+ const timeLimit=r=>15+Math.round((r-800)/50)
+ function path(goal){
+   const seen=new Set(),stack=new Set()
+   function walk(id){
+     if(stack.has(id))throw Error('Cycle in prerequisite graph')
+     if(seen.has(id))return
+     stack.add(id);parents(id).forEach(walk);stack.delete(id);seen.add(id)
+   }
+   walk(goal)
+   return [...seen]
+ }
+ function stats(rows){
+   const solved=rows.filter(a=>a.result==='solved')
+   return {n:rows.length,solves:solved.length,rate:rows.length?100*solved.length/rows.length:null,
+   minutes:avg(solved.map(a=>a.minutes)),retries:avg(rows.map(a=>a.retries)),
+   abandoned:rows.filter(a=>a.result==='abandoned').length,difficulty:avg(rows.map(a=>a.rating))}
+ }
+ function assess(i,rows,now){
+   let total=0,wins=0,concept=0,implementation=0,independent=0
+   const passes=new Set(),issues={}
+   for(const a of rows){
+     const w=2**(-(now-a.time)/(45*DAY)),ok=a.result==='solved'
+     const pace=Math.max(0,a.minutes/timeLimit(a.rating)-1)
+     const challenge=Math.max(-.35,Math.min(.12,(a.rating-level(i))/1000))
+     const credit=ok?Math.max(.05,Math.min(1,1+challenge-.06*Math.min(5,a.retries)-.09*Math.min(2,pace)-(a.assisted?.3:0))):
+       a.result==='abandoned'?0:Math.max(.02,.1+challenge)
+     total+=w;wins+=w*credit
+     independent+=w*Number(ok&&!a.assisted)
+     implementation+=w*(ok?1/(1+.25*a.retries):0)
+     concept+=w*(a.issue==='concept'?0:ok?1:['implementation','edge'].includes(a.issue)?.55:0)
+     if(a.issue!=='none')issues[a.issue]=(issues[a.issue]||0)+1
+     if(ok&&!a.assisted&&a.rating>=level(i)-100&&now-a.time<=60*DAY)passes.add(a.problem.toLowerCase())
+   }
+   const score=total?Math.round(100*(1+wins)/(2+total)):null
+   const s=stats(rows),mastered=score>=75&&passes.size>=3
+   const issue=Object.keys(issues).sort((a,b)=>issues[b]-issues[a])[0]
+   let shift=0,reason='Build consistency at the reference difficulty.'
+   if(mastered){shift=200;reason='This stage is mastered. Try a harder variation.'}
+   else if(!s.n)reason='Start with a diagnostic at the reference difficulty.'
+   else if(s.rate<55){shift=-100;reason='The solve rate is below 55%. Start with a simpler task.'}
+   else if(s.retries>=2){shift=-100;reason='Two or more retries per attempt suggest an implementation review.'}
+   else if(s.minutes>1.5*timeLimit(level(i))){shift=-100;reason='Average solve time exceeds the reference time by over 50%. Build speed on smaller tasks.'}
+   else if(score>=65){shift=100;reason='You are approaching mastery. Test a harder variation.'}
+   return {...s,score,mastered,passes:passes.size,issue,frequency:issues[issue],rating:Math.max(800,level(i)+shift),reason,
+    signals:[concept,implementation,independent].map(v=>total?Math.round(100*v/total):null)}
+ }
+ function model(rows,goal,now=Date.now()){
+   const groups=ids.map(()=>[])
+   for(const a of rows)if(a.time<=now)groups[a.topic].push(a)
+   const by=groups.map((r,i)=>assess(i,r,now)),steps=path(goal)
+   const current=steps.find(i=>!by[i].mastered)
+   const scores=by.map(a=>a.score).filter(x=>x!==null)
+   return {by,steps,focus:current??goal,complete:current===undefined,overall:scores.length?Math.round(avg(scores)):null}
+ }
+ function suggest(rows){
+   const loss=ids.map(()=>0)
+   rows.forEach(r=>{if(r.result!=='solved')loss[r.topic]++})
+   const priority=i=>Math.min(6,loss[i])*(1+.22*(path(i).length-1))
+   return ids.filter(i=>loss[i]).sort((a,b)=>priority(b)-priority(a))[0]??rows.at(-1)?.topic??3
+ }
+ function demo(now=Date.now()){
+   const rows=[]
+   function add(topic,day,ok,issue='concept'){
+     const n=rows.length,contest=n%5===0&&day>0,time=now-day*DAY-n*2000
+     rows.push({topic,problem:name(topic)+' #'+(n+1),time,rating:level(topic)+(n%3===0?100:0),
+      minutes:ok?12+n%13+Math.floor(day/8):32+n%10,retries:ok?Number(n%6===0):1+n%3,
+      result:ok?'solved':n%4?'failed':'abandoned',assisted:ok&&n%17===0,issue:ok?'none':issue,
+      source:contest?'contest':'practice',contestEnd:contest?time+3600000:null})
+   }
+   const pool=[0,4,5,6,7,8,9,11,12,13]
+   for(let day=60;day>0;day--){
+     if(day===9)continue
+     for(let k=0;k<2;k++){
+       let i=pool[(day*3+5*k)%10]
+       add(i,day,i===0||((day*13+7*k)%19> (day>27?6:day>12?3:1)),['implementation','edge','time'][day%3])
+     }
+     if([44,30,21,16,8,2].includes(day))add(1,day,[44,21,2].includes(day))
+     if([35,19,7,3].includes(day))add(2,day,[19,7].includes(day),'implementation')
+     if([40,28,25,22,18,14,10,5,1].includes(day))add(3,day,[25,14,5].includes(day))
+   }
+   add(0,0,true)
+   return {rows,goal:3,baseline:now-15*DAY}
+ }
+ const issues={none:'None',concept:'Concept gap',implementation:'Implementation bug',time:'Time limit',edge:'Edge case',other:'Other'}
+ const results={solved:'Solved',failed:'Unsolved',abandoned:'Abandoned'}
+ function validate(a,now=Date.now()){
+   const fail=s=>{throw Error(s)}
+   const integer=(x,l,h)=>{if(!String(x??'').trim()||!Number.isInteger(+x)||+x<l||+x>h)fail('Use an integer from '+l+' to '+h+'.');return +x}
+   function parseTime(x){
+     if(typeof x==='number')return x
+     if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:\d{2})?$/.test(x))return NaN
+     const date=Date.parse(x.slice(0,10))
+     if(!Number.isFinite(date)||new Date(date).toISOString().slice(0,10)!==x.slice(0,10))return NaN
+     return Date.parse(x)
+   }
+   const topic=typeof a.topic==='number'?a.topic:ids.find(i=>name(i).toLowerCase()===String(a.topic).trim().toLowerCase())
+   if(!ids.includes(topic))fail('Use a topic name from the concept map.')
+   const time=parseTime(a.time),problem=String(a.problem??'').trim()
+   if(!(time>=946684800000&&time<=now))fail('Attempt must be in the past, from 2000 onwards.')
+   if(!problem||problem.length>80||/^[=+@-]|[\x00-\x1f]/.test(problem))fail('Use a plain problem ID of up to 80 characters.')
+   if(!Object.hasOwn(results,a.result)||!Object.hasOwn(issues,a.issue))fail('Unknown outcome or issue.')
+   if(!['practice','contest'].includes(a.source))fail('Expected practice or contest.')
+   const contestEnd=a.source==='contest'?parseTime(a.contestEnd):null
+   if(a.source==='contest'&&!(contestEnd>=time&&contestEnd<=now))fail('Contest must have ended after the attempt and before now.')
+   if(!['false','true'].includes(String(a.assisted)))fail('Assisted must be true or false.')
+   return {time,problem,topic,rating:integer(a.rating,800,3500),minutes:integer(a.minutes,1,1440),retries:integer(a.retries,0,100),result:a.result,assisted:String(a.assisted)==='true',issue:a.issue,source:a.source,contestEnd}
+ }
+ const fields='time,problem,topic,rating,minutes,retries,result,assisted,issue,source,contestEnd'.split(',')
+ const key=a=>[a.time,a.topic,a.problem.toLowerCase()].join('|')
+ const csv=rows=>[fields.join(','),...rows.map(a=>fields.map(k=>k==='time'||k==='contestEnd'?(a[k]?new Date(a[k]).toISOString():''):k==='topic'?name(a[k]):k==='problem'?'"'+a[k].replaceAll('"','""')+'"':a[k]).join(','))].join('\r\n')
+ function parse(text,existing=[],now=Date.now()){
+   const lines=text.trim().split(/\r?\n/)
+   if(lines.shift()!==fields.join(','))throw Error('Header must match the template.')
+   const seen=new Set(existing.map(key)),rows=[]
+   lines.forEach((line,j)=>{
+     if(!line.trim())return
+     try{
+       let cell='',quote=false,parts=[]
+       for(let i=0;i<line.length;i++){
+         const c=line[i]
+         if(c==='"'){if(quote&&line[i+1]==='"'){cell+=c;i++}else quote=!quote}
+         else if(!quote&&c===','){parts.push(cell.trim());cell=''}
+         else cell+=c
+       }
+       parts.push(cell.trim())
+       if(quote||parts.length!==fields.length)throw Error('Expected 11 columns and balanced quotes.')
+       const a=validate(Object.fromEntries(fields.map((k,i)=>[k,parts[i]])),now)
+       if(!seen.has(key(a))){seen.add(key(a));rows.push(a)}
+     }catch(e){throw Error('Line '+(j+2)+' · '+e.message)}
+   })
+   if(!rows.length)throw Error('No new attempts. Duplicates are skipped.')
+   if(seen.size>10000)throw Error('Maximum 10,000 attempts per profile.')
+   return rows
+ }
+ function drill(id,rating,round){
+   let seed=round*23981+id*101+rating
+   const rand=(n)=>1+Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n)
+   const sum=a=>a.reduce((s,v)=>s+v,0)
+   const cases=[0,1,2].map(k=>{
+     const n=7+k+Math.floor((rating-level(id))/50)
+     let a=Array.from({length:n},()=>rand(18)),answer=0
+     if(id===0)answer=a.filter((v,i)=>v>a[i-1]&&v>a[i+1]).length
+     if(id===1){
+       const fold=b=>b.length===1?b[0]:2*fold(b.slice(0,b.length>>1))+fold(b.slice(b.length>>1))
+       answer=fold(a)
+     }
+     if(id===2){a=[n+rand(6)];let f=[1];for(let i=1;i<=a[0];i++)f[i]=f[i-1]+(f[i-3]||0)+(f[i-4]||0);answer=f[a[0]]}
+     if(id===3){let prev=0;for(const v of a)[prev,answer]=[answer,Math.max(answer,prev+v)]}
+     if(id===4)answer=[...a].sort((x,y)=>y-x)[2]
+     if(id===5){answer=Infinity;for(let i=1;i<n-1;i++)for(let j=i+1;j<n;j++)answer=Math.min(answer,Math.max(sum(a.slice(0,i)),sum(a.slice(i,j)),sum(a.slice(j))))}
+     if(id===6)answer=sum(a.map((v,i)=>a.slice(i+1).filter(w=>v+w<=19).length))
+     if(id===7){a=a.map(v=>v%4);for(let i=0;i<n;i++)for(let j=i+1;j<=n;j++)if(new Set(a.slice(i,j)).size<=2)answer=Math.max(answer,j-i)}
+     if(id===8)answer=sum(a.map((v,i)=>v*(n-i)))
+     if(id===9){a=a.map((_,i)=>rand(i+1));const depth=[0];a.forEach(p=>depth.push(depth[p-1]+1));answer=Math.max(...depth)}
+     if(id===10){const y=[...a],z=a.map(()=>0);for(let i=n-1;i>=1;i--){const p=(i-1)>>1;y[p]+=z[i];z[p]+=Math.max(z[i],y[i])}answer=Math.max(y[0],z[0])}
+     if(id===11){a=a.map(()=>rand(n));let i=1;const seen=new Set();while(!seen.has(i)){seen.add(i);i=a[i-1]}answer=seen.size}
+     if(id===12){a=a.map(v=>v%5);answer=sum(a.map((v,i)=>a.slice(i+1).filter(w=>v===w).length))}
+     if(id===13){let end=0;for(const v of [...a].sort((x,y)=>x-y))if(v>=end){end=v+4;answer++}}
+     if(id===14)for(let i=0;i<=n-4;i++)answer+=Math.max(...a.slice(i,i+4))
+     if(id===15){const d=[0,a[0]];for(let i=2;i<=n;i++)d[i]=Math.min(d[i-1]+a[i-1],d[i-2]+12);answer=d[n]}
+     return {input:a.join(' '),answer}
+   })
+   return {id,rating,round,cases,task:topics[id][3]}
+ }
+ return {ids,name,level,path,parents,stats,model,suggest,demo,validate,issues,results,parse,csv,drill,DAY,timeLimit,key}
+}
+function shell(){
+ return `<div id="pathwise">
+ <header><div class="limit"><div class="brand"><b aria-hidden="true">Λ</b>Pathwise</div>
+ <nav aria-label="Primary"></nav><button id="pwprofile" data-cmd="profile">Demo profile</button></div></header>
+ <main class="limit"></main>
+ <footer class="limit row"><small></small><div class="group"><button class="link" data-cmd="method">How it works</button><button class="link" data-cmd="save">Download app</button></div></footer>
+ <dialog aria-labelledby="pw-dialog"></dialog>
+ </div>`
+}
+function pathwiseApp(E){
+'use strict'
+const root=document.getElementById('pathwise')
+const {ids,name,level,stats,model,parents,DAY}=E
+const $=s=>root.querySelector(s)
+const panel=$('dialog')
+const key='pathwise.v1'
+let storeOK=true,state
+try{state=JSON.parse(localStorage.getItem(key))}catch{storeOK=false}
+state??={mode:'demo',demo:E.demo(),mine:{rows:[],goal:3,baseline:Date.now()}}
+let undo=null
+let d,m,f,t,view=0,filter='all',page=0,span=30,active,notice='',source='all'
+const nav=['Overview','Learning path','Concept map','Progress']
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const pct=x=>x==null?'—':Math.round(x)+'%'
+const fmt=(v,digits=0)=>v==null?'—':Number(v.toFixed(digits))
+const date=n=>new Date(n).toLocaleDateString('en-US',{day:'numeric',month:'short'})
+const stamp=n=>new Date(n-new Date(n).getTimezoneOffset()*60000).toISOString().slice(0,16)
+const btn=(a,label,id='',cls='')=>`<button type="button" data-cmd="${a}" data-val="${id}" class="${cls}">${label}</button>`
+const tags=(obj,v)=>Object.entries(obj).map(([k,l])=>`<option value="${esc(k)}" ${k==v?'selected':''}>${esc(l)}</option>`).join('')
+const topics=Object.fromEntries(ids.map(i=>[i,name(i)]))
+const bar=n=>`<span class="track"><i style="width:${n??0}%"></i></span>`
+const modal=(title,body)=>{
+ panel.innerHTML=`<div class="row"><h2 id="pw-dialog">${title}</h2>${btn('close','Close','','link')}</div>${body}<div class="error" role="alert"></div>`
+ if(!panel.open)panel.showModal()
+ panel.scrollTop=0
+}
+const persist=()=>{try{localStorage.setItem(key,JSON.stringify(state));storeOK=true}catch{storeOK=false}}
+const update=msg=>{if(panel.open)panel.close();persist();notice=msg;render()}
+function explain(i){
+ const s=m.by[i],g=m.by[d.goal]
+ const cause=s.issue?` The most common reported issue was ${E.issues[s.issue].toLowerCase()} (${s.frequency} reports).`:''
+ return (i!==d.goal&&m.steps.includes(i)?`${name(i)} is a prerequisite for ${name(d.goal)}. ${g.n?`You missed ${g.n-g.solves} of ${g.n} attempts at the goal. `:''}`:'')+
+ (s.n?`You solved ${s.solves} of ${s.n} ${name(i)} problems.${cause}`:'There is no evidence for this topic yet. Try a diagnostic drill.')
+}
+function chart(){
+ const now=Date.now(),hist=[]
+ for(let i=span-1;i>=0;i--){
+   const day=new Date(now-i*DAY)
+   if(i)day.setHours(23,59,59,999)
+   hist.push({time:+day,score:model(d.rows,d.goal,+day).overall})
+ }
+ const pts=hist.map((p,i)=>({...p,x:100*i/(span-1)})).filter(p=>p.score!=null)
+ const start=pts[0]?.score,diff=m.overall-start
+ let graph='<p>Log a first attempt to start your trend.</p>'
+ if(pts.length){
+   const min=Math.max(0,Math.floor((Math.min(...pts.map(p=>p.score))-4)/5)*5)
+   const max=Math.min(100,Math.ceil((Math.max(...pts.map(p=>p.score))+4)/5)*5)
+   const y=n=>100*(max-n)/(max-min)
+   const line=pts.map((p,i)=>(i?'L':'M')+p.x+' '+y(p.score)).join(' ')
+   graph=`<div class="plot" role="img" aria-label="Mastery from ${start}% to ${m.overall}%">
+   ${[min,(min+max)/2,max].map(n=>`<div class="gridline" style="top:${y(n)}%"><small>${pct(n)}</small></div>`).join('')}
+   <svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="pwfade" x2="0" y2="1"><stop stop-color="#8065fa" stop-opacity=".38"/><stop offset="1" stop-color="#8065fa" stop-opacity=".02"/></linearGradient></defs>
+   <path d="${line}L100 100L${pts[0].x} 100Z" fill="url(#pwfade)"/><path d="${line}" fill="none" stroke="#8464f8" stroke-width="2.7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+   <span class="end" style="top:${y(m.overall)}%"></span>
+   <div class="tick">${[0,.33,.67,1].map(k=>`<small>${date(hist[Math.round(k*(span-1))].time)}</small>`).join('')}</div></div>`
+ }
+ return `<section><div class="row"><h2>Mastery trend</h2><select id="period" aria-label="Period">${tags({7:'7 days',30:'30 days',90:'90 days'},span)}</select></div>
+ <div class="score">${pct(m.overall)} ${diff?`<small class="pill ${diff>0?'success':'amber'}">${diff>0?'+':''}${diff} pts</small>`:''}</div>${graph}</section>`
+}
+function hero(){
+ return `<section class="hero"><div class="art">${ridge()}</div><div class="copy">
+ <div class="eyebrow">${m.complete?'Review focus':'Current focus'}</div><h2>${name(f)}</h2>
+ <p>${m.complete?'Every stage is mastered. Take on a harder variation.':f===d.goal?'Build speed and accuracy on your target topic.':'Strengthen this prerequisite to improve at '+name(d.goal)+'.'}</p>
+ <div class="meta">${t.rating}–${t.rating+100} rating &nbsp; · &nbsp; ~${E.timeLimit(t.rating)} min</div>
+ <div class="group">${btn('start','Start practice',f,'solid')}${btn('detail','Why this topic?',f,'link')}</div></div></section>`
+}
+function metrics(){
+ const s=stats(d.rows)
+ const days=new Set(d.rows.map(r=>new Date(r.time).toDateString()))
+ let n=0,j=days.has(new Date().toDateString())?0:1
+ while(days.has(new Date(Date.now()-(n+j)*DAY).toDateString()))n++
+ const facts=[['Solved attempts',s.solves,'✓'],['Success rate',pct(s.rate),'◎'],['Avg. solve time',s.minutes===null?'—':fmt(s.minutes)+' min','◷'],['Practice streak',n+(n===1?' day':' days'),'ϟ']]
+ return `<section class="metrics">${facts.map(([a,b,c],i)=>`<div><b class="symbol s${i}" aria-hidden="true">${c}</b><span><small>${a}</small><strong>${b}</strong></span></div>`).join('')}</section>`
+}
+function pathList(){
+ return `<section><div class="row"><h2>${view?'Path to '+name(d.goal):'Learning path'}</h2>${view?btn('goal','Change goal','','link'):btn('view','View path',1,'link')}</div><div class="steps">${m.steps.map((i,k)=>{
+  const a=m.by[i],status=a.mastered?'Mastered':i===f?'Current':'Upcoming'
+  return btn('detail',`<span class="mark">${a.mastered?'✓':k+1}</span><span>${name(i)}<small>${a.rating}–${a.rating+100} rating</small></span><span class="pill">${status}</span>`,i,'step '+status)
+ }).join('')}</div></section>`
+}
+function mastery(){
+ const list=[...new Set([...m.steps,...ids.filter(i=>m.by[i].n),...ids])].slice(0,5)
+ return `<section><div class="row"><h2>Topic mastery</h2>${btn('view','View map',2,'link')}</div><div class="topics">${list.sort((a,b)=>m.by[b].score-m.by[a].score).map(i=>btn('detail',`<span>${name(i)}</span>${bar(m.by[i].score)}<b>${pct(m.by[i].score)}</b>`,i,'topic')).join('')}</div></section>`
+}
+function simulate(){
+ if(state.mode!=='demo')return
+ if(undo){state.demo=undo;undo=null;update('Restored the demo before simulation.');return}
+ undo=JSON.parse(JSON.stringify(d))
+ const original=m.focus,now=Date.now()
+ let n=0
+ while(n<24&&!model(d.rows,d.goal,now).by[original].mastered){
+  d.rows.push(E.validate({topic:original,rating:level(original),minutes:14,retries:0,assisted:false,issue:'none',result:'solved',source:'practice',time:now-86400000+n*2100000,problem:'Simulation · '+name(original)+' · '+(n+1)},now))
+  n++
+ }
+ const next=model(d.rows,d.goal,now)
+ update('Simulated '+n+' independent solves. '+name(original)+' moved from '+pct(t.score)+' to '+pct(next.by[original].score)+'. '+(next.complete?'Path complete.':'New focus · '+name(next.focus)+'.'))
+}
+function pathView(){
+ return `<div class="duo">${hero()}<section><h2>Why this plan?</h2><p>${explain(f)}</p><p>${t.reason}</p>${btn('detail','Inspect evidence',f,'link')}</section></div><div class="duo">${pathList()}<section><h2>Advancement criteria</h2><p>Reach at least 75% mastery and solve three distinct problems independently in 60 days, at or above the minimum rating for the stage.</p><p>Every attempt updates your path. A weaker prerequisite can become the focus again.</p>${btn('method','How scores work','','link')}${state.mode==='demo'&&(!m.complete||undo)?'<div class="group bottom">'+btn('simulate',undo?'Undo simulation':'Simulate independent solves','','solid')+'</div>':''}</section></div>`
+}
+function map(){
+ const pos=[[0,2],[1,2],[2,2],[3,2],[1,0],[2,0],[2,1],[3,1],[1,4],[2,3],[4,2.5],[2,4],[1,1],[2,5],[3,3.5],[3,4.8]]
+ const xy=i=>[pos[i][0]*211+10,pos[i][1]*90+10]
+ let links=''
+ ids.forEach(i=>parents(i).forEach(p=>{
+   const [x,y]=xy(i),[u,v]=xy(p),active=m.steps.includes(i)
+   let route=`M${u+170} ${v+32} C${u+194} ${v+32} ${x-24} ${y+32} ${x-5} ${y+32}`
+   if(p===8)route=`M${u+85} ${v} V359 H${x-22} Q${x-10} 359 ${x-5} ${y+32}`
+   links+=`<path d="${route}" fill="none" stroke="${active?'#885fee':'#9ca3b8'}" stroke-width="${active?2.8:1.5}" marker-end="url(#pwtip)"/>`
+ }))
+ return `<section><div class="row"><h2>Goal · ${name(d.goal)}</h2>${btn('goal','Change goal','','link')}</div><p>Select a topic to see the evidence. The purple route highlights your prerequisites.</p>
+ <div class="scroll"><div class="map"><svg width="1034" height="540" aria-label="Concepts from prerequisites to applications"><defs><marker id="pwtip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#928bbe"/></marker></defs>${links}</svg>
+ ${ids.map(i=>{const [x,y]=xy(i),a=m.by[i];return `<button data-cmd="detail" data-val="${i}" style="left:${x}px;top:${y}px" class="node ${m.steps.includes(i)?'route':''} ${i===f?'now':''}">${name(i)}<small>${a.n?pct(a.score)+(a.mastered?' · Mastered':i===f?' · Focus':' · Practising'):'Unassessed'}</small></button>`}).join('')}</div></div></section>`
+}
+function progress(){
+ const rows=d.rows.filter(a=>(filter==='all'||filter==a.topic)&&(source==='all'||source===a.source)).sort((a,b)=>b.time-a.time)
+ const before=stats(rows.filter(a=>a.time<d.baseline)),after=stats(rows.filter(a=>a.time>=d.baseline))
+ const pages=Math.max(1,Math.ceil(rows.length/10));page=Math.min(page,pages-1)
+ const measures=[['n','Attempts'],['rate','Solve rate (%)'],['minutes','Avg. solve time (min)'],['retries','Retries per attempt'],['abandoned','Abandoned'],['difficulty','Avg. rating']]
+ return `<div class="row"><h2>Learning outcomes</h2><div class="group"><select id="topicFilter" aria-label="Topic">${tags({all:'All topics',...topics},filter)}</select><select id="sourceFilter" aria-label="Source">${tags({all:'All sources',practice:'Practice',contest:'Finished contests'},source)}</select></div></div>
+ <div class="duo"><section><div class="row"><h2>Before &amp; after</h2>${btn('baseline','Set baseline','','link')}</div>
+ <p>Plan started ${new Date(d.baseline).toLocaleDateString()}</p>
+ <table><thead><tr><th>Metric</th><th>Before</th><th>After</th></tr></thead><tbody>${measures.map(([k,l])=>`<tr><td>${l}</td><td>${fmt(before[k],1)}</td><td>${fmt(after[k],1)}</td></tr>`).join('')}</tbody></table></section>
+ <section><h2>Success by difficulty</h2><div class="topics">${[800,1000,1200,1400,1600].map(n=>{
+   const s=stats(rows.filter(a=>a.rating>=n&&(a.rating<n+200||n===1600)))
+   return `<div class="topic"><span>${n===1600?'1600+':n+'–'+(n+199)}<small>${s.solves} of ${s.n} solved</small></span>${bar(s.rate)}<b>${pct(s.rate)}</b></div>`}).join('')}</div></section></div>
+ <section><div class="row"><h2>Attempt history (${rows.length})</h2>${btn('export','Export profile CSV','','link')}</div>
+ <div class="scroll"><table><thead><tr>${['Problem','Date','Rating','Minutes','Retries','Result','Issue','Source'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.slice(10*page,10*page+10).map(a=>`<tr><td>${esc(a.problem)}<small>${name(a.topic)}</small></td><td>${date(a.time)}</td><td>${a.rating}</td><td>${a.minutes}</td><td>${a.retries}</td><td>${E.results[a.result]}${a.assisted?' · assisted':''}</td><td>${E.issues[a.issue]}</td><td>${a.source}</td></tr>`).join('')}</tbody></table></div>
+ <div class="row pages">${page?btn('prev','Previous'):'<span></span>'}<small>Page ${page+1} of ${pages}</small>${page+1<pages?btn('next','Next'):'<span></span>'}</div></section>`
+}
+function render(){
+ d=state[state.mode];m=model(d.rows,d.goal);f=m.focus;t=m.by[f]
+ $('nav').innerHTML=nav.map((l,i)=>btn('view',l,i,i===view?'active':'')).join('')
+ $('#pwprofile').textContent=(state.mode==='demo'?'Demo profile':'My profile')+' ⌄'
+ $('main').innerHTML=`<div class="row title"><h1>${view?nav[view]:'Training overview'}</h1><div class="group">${btn('import','Import history')}${btn('log','＋ Log attempt','','solid')}</div></div>
+ ${notice?`<div class="notice" role="status">${esc(notice)} ${btn('dismiss','Dismiss','','link')}</div>`:''}
+ ${view===0?`<div class="duo">${hero()}${chart()}</div>${metrics()}<div class="duo">${pathList()}${mastery()}</div>`:view===1?pathView():view===2?map():progress()}`
+ $('footer small').textContent=(state.mode==='demo'?'Synthetic demo data':'Personal data')+' · '+(storeOK?'Saved in this browser':'Session only')+' · Finished contests only'
+}
+
+function ridge(){
+ function grove(x,y,count,h,color,slope){
+  let g=''
+  for(let j=0;j<count;j++){
+   const a=x+j*5,b=y+j*slope+Math.sin(j)*4,s=h*(1+Math.cos(j*53.16)*.55)
+   g+=`<use href="#pwpine" fill="${color}" transform="translate(${a} ${b}) scale(${s})"/>`
+  }
+  return g
+ }
+ return `<svg aria-hidden="true" viewBox="0 0 530 300" preserveAspectRatio="xMaxYMax slice">
+ <defs><linearGradient id="pwsky" x2="0" y2="1"><stop stop-color="#d7caff"/><stop offset=".5" stop-color="#fbe3ef"/><stop offset="1" stop-color="#f7c9b1"/></linearGradient>
+ <linearGradient id="pwmt" x2=".2" y2="1"><stop stop-color="#af9dfc"/><stop offset="1" stop-color="#6551c7"/></linearGradient>
+ <linearGradient id="pwmist"><stop stop-color="#f0edff"/><stop offset=".18" stop-color="#f0edff" stop-opacity=".98"/><stop offset=".66" stop-color="#f0edff" stop-opacity="0"/></linearGradient>
+ <path id="pwpine" d="M0-100l-9 29 5-2-11 23 6-3-10 22 9-4-16 27 23-4V2h6v-14l23 4-16-27 9 4-10-22 6 3-11-23 5 2Z"/></defs>
+ <rect width="530" height="300" fill="url(#pwsky)"/>
+ <circle cx="315" cy="118" r="48" fill="#fff5d9"/>
+ <g fill="#fff" opacity=".67"><path d="M75 111q35-7 51-6 22-19 42-9 15-7 26 8l52 7Z"/><path d="M425 73l37-3q13-14 24-8 7-6 18 0l26 3v8Z"/><path d="M220 126l46-5 31 2 26-1 22 4Z"/></g>
+ <path d="M230 61q5-1 9 4 2-6 9-6M253 45q4-1 6 3 4-4 7-3M265 73q4-1 6 2 3-4 6-4" fill="none" stroke="#7256a7" stroke-linecap="round" stroke-width="1.6"/>
+ <path fill="#c6b8f1" d="M0 160l77-22 21 18 37-28 32 20 16-11 59 31 45-22 42 30 53-38 22 11 48-32 26 11 52-40v212H0Z"/>
+ <path fill="#ab99ed" d="M0 215l50-23 58-6 36-32 14 9 44-47 38 37 8-4 44 38 55-2 57-20 45-24 28 17 53-32v174H0Z"/>
+ <path fill="#f1eaff" d="M163 158l39-42 38 37-28-15-2 10-8-19-7 10-1-4Z"/>
+ <path fill="url(#pwmt)" d="M91 300l79-67 53-11 24-30 12 2 29-31 13 2 58-50 14-6 34-42 24 30 10 4 35 42 21 10 33 25v122Z"/>
+ <path fill="#6953c8" d="M407 67l24 30 10 4 35 42 21 10 33 25v122H290l47-56 14-32 31-25 6-27 23-37-9-16Z"/>
+ <path fill="#eee8ff" d="M335 136l24-21 14-6 34-42 24 30 10 4 28 34-35-25-8-2-15-20-3 15-5-10-23 32 3-17-17 14-2-3Z"/>
+ <path fill="#bfaafa" d="M391 124l-20 34-40 25 22-28 14-6Z"/>
+ <path d="M406 69V24" stroke="#3a316d" stroke-width="3" stroke-linecap="round"/>
+ <path fill="#ff674d" d="M407 25q10-6 23 0t23 1l-7 10 8 8q-10 5-24-1t-23 0Z"/>
+ <path fill="#5744ad" d="M179 300l72-50 51-7 104-37 61-37 63 2v129Z"/>
+ ${grove(415,225,25,.29,'#5744ad',-2.25)}
+ <path fill="#7d6ada" d="M0 278l126-67 102 26 56-16 61 4 91-14 94 58v31H0Z"/>
+ ${grove(82,215,40,.4,'#8f7ad8',1.9)}
+ <path fill="#8f7ad8" d="M0 220l82-14 197 81 22 13H0Z"/>
+ <path d="M202 303Q235 279 304 268T336 236C301 223 290 210 340 201S420 180 383 163 387 135 400 106" stroke="#fff" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 8"/>
+ ${[[279,272],[315,220],[393,182],[378,141]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===1?8:6}" fill="${i===1?'#ff814c':'#795fcd'}" stroke="white" stroke-width="3"/>`).join('')}
+ <path fill="#403393" d="M330 300l72-52 128-42v94Z"/>${grove(381,275,31,.53,'#403393',-2)}
+ <path fill="#302475" d="M375 300l155-63v63Z"/>${grove(405,300,26,.55,'#302475',-2)}
+ <use href="#pwpine" transform="translate(501 263) scale(1.42)" fill="#302475"/><use href="#pwpine" transform="translate(463 270) scale(.98)" fill="#302475"/>
+ <rect width="530" height="300" fill="url(#pwmist)"/></svg>`
+}
+
+function details(i){
+ const s=m.by[i],req=parents(i)
+ modal(name(i),`<h3>${s.score==null?'Unassessed':pct(s.score)+' mastery'} · ${s.rating}–${s.rating+100} rating</h3><p>${explain(i)}</p>
+ <div class="facts">${[['Solve rate',pct(s.rate)],['Avg. minutes',fmt(s.minutes,1)],['Avg. retries',fmt(s.retries,1)],['Abandoned',s.abandoned]].map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+ <p>${s.reason}</p><p>${Math.min(3,s.passes)}/3 distinct independent solves at ${Math.max(level(i)-100,800)}+ rating in 60 days. Mastery threshold is 75%.</p>
+ ${s.n?['Concepts','Implementation','Independence'].map((l,j)=>`<div class="topic">${l}${bar(s.signals[j])}<b>${pct(s.signals[j])}</b></div>`).join(''):''}
+ ${req.length?`<p>Prerequisites · ${req.map(k=>btn('detail',name(k),k,'link')).join(' ')}</p>`:''}
+ <div class="group bottom">${i!==d.goal?btn('target','Set as goal',i):''}${btn('start','Start practice',i,'solid')}</div>`)
+}
+const action=(text)=>`<div class="group bottom"><button type="submit" class="solid">${text}</button></div>`
+function log(){
+ modal('Log a finished attempt',`<form id="attempt">
+ <label>Problem name or ID<input name="problem" maxlength="80" required placeholder="e.g. Practice 27"></label>
+ <div class="pair"><label>Topic<select name="topic" id="selectTopic">${tags(topics,f)}</select></label>
+ <label>Rating<input type="number" name="rating" min="800" max="3500" value="${t.rating}" required></label>
+ <label>Minutes<input type="number" name="minutes" min="1" max="1440" required></label>
+ <label>Retries<input type="number" name="retries" min="0" max="100" value="0" required></label>
+ <label>Outcome<select name="result">${tags(E.results,'solved')}</select></label>
+ <label>Main issue<select name="issue">${tags(E.issues,'none')}</select></label>
+ <label>Source<select name="source" id="attemptSource"><option value="practice">Practice</option><option value="contest">Finished contest</option></select></label>
+ <label>Attempt time<input type="datetime-local" name="time" value="${stamp(Date.now())}" required></label></div>
+ <label id="endField" hidden>Contest ended at<input type="datetime-local" name="contestEnd"></label>
+ <label class="check"><input type="checkbox" name="assisted"> I used help during this attempt</label>
+ ${action('Save attempt')}</form>`)
+}
+function record(raw){
+ const a=E.validate(raw)
+ if(d.rows.length>=10000)throw Error('10,000 attempt limit reached.')
+ if(d.rows.some(r=>E.key(r)===E.key(a)))throw Error('This attempt is already recorded.')
+ const prev=m.by[a.topic].score
+ undo=null;d.rows.push(a)
+ const next=model(d.rows,d.goal)
+ update(`${name(a.topic)} mastery ${pct(prev)} → ${pct(next.by[a.topic].score)}. ${next.focus===f?'Current focus':'New focus'} · ${name(next.focus)}.`)
+}
+function start(id){
+ const round=1+d.rows.filter(r=>r.topic===id&&r.problem.startsWith('Pathwise · ')).length
+ active={...E.drill(id,m.by[id].rating,round),started:Date.now(),retries:0}
+ modal(name(id)+' · Drill '+round,`<form id="drill"><small>Original practice · ${active.rating} estimated rating</small><p>${active.task}</p><p>Work independently in your own editor. Enter the output for each input.</p>
+ ${active.cases.map(({input},i)=>`<label class="case"><code>${input}</code><input name="case${i}" type="number" min="0" step="1" required aria-label="Output ${i+1}" placeholder="Output"></label>`).join('')}
+ <label class="check"><input type="checkbox" name="assisted"> I used help</label>
+ <div class="group bottom">${btn('stop','End attempt')}<button class="solid">Check outputs</button></div></form>`)
+}
+function endDrill(result,issue){
+ record({topic:active.id,problem:'Pathwise · '+name(active.id)+' · '+active.round,rating:active.rating,
+  time:Date.now(),minutes:Math.max(1,Math.min(1440,Math.ceil((Date.now()-active.started)/60000))),
+  retries:active.retries,source:'practice',result,issue,assisted:active.assisted||false})
+}
+function download(name,content,type='text/csv'){
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}))
+ link.download=name;link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+function importForm(){
+ modal('Import history',`<form id="importForm"><p>Add practice and finished contest attempts to My profile. Demo records stay separate. Your first import establishes a baseline for future progress.</p>
+ <label>Choose CSV<input type="file" id="file" accept=".csv,text/csv"></label>
+ <label>Or paste CSV<textarea name="csv" rows="5" placeholder="Include the header row"></textarea></label>
+ ${btn('template','Download template','','link')} ${btn('example','Fill example','','link')}
+ <details><summary>CSV format</summary><p>Use ISO timestamps. Topic names match the concept map. Ratings span 800–3500. Use solved, failed or abandoned for result, and true or false for assisted. Issue codes are none, concept, implementation, edge, time or other. Source is practice or contest. Include contestEnd for every contest.</p></details>${action('Import into My profile')}</form>`)
+}
+function switchProfile(id){
+ state.mode=id;view=0;filter='all';source='all';page=0;update(id==='demo'?'Demo profile selected.':'Personal profile selected.')
+}
+function chooseGoal(id){undo=null;d.goal=id;view=1;update('Path updated for '+name(id)+'.')}
+root.addEventListener('change',e=>{
+ const el=e.target,v=el.value
+ if(el.id==='selectTopic')el.form.elements.rating.value=m.by[+v].rating
+ if(el.id==='attemptSource'){$('#endField').hidden=v!=='contest';el.form.elements.contestEnd.required=v==='contest'}
+ if(el.id==='period'){span=+v;render()}
+ if(el.id==='topicFilter'){filter=v;page=0;render()}
+ if(el.id==='sourceFilter'){source=v;page=0;render()}
+})
+root.addEventListener('submit',async e=>{
+ e.preventDefault()
+ const form=e.target,a=Object.fromEntries(new FormData(form))
+ try{
+   if(form.id==='attempt'){record({...a,topic:+a.topic,assisted:!!a.assisted})}
+   if(form.id==='goal'){chooseGoal(+a.goal)}
+   if(form.id==='base'){
+     const time=Date.parse(a.time)
+     if(!Number.isFinite(time)||time>Date.now())throw Error('Choose a past time.')
+     undo=null;d.baseline=time;update('Comparison baseline updated.')
+   }
+   if(form.id==='drill'){
+     active.assisted=!!a.assisted
+     const n=active.cases.filter((r,i)=>r.answer===Number(a['case'+i])).length
+     if(n!==3){active.retries=Math.min(100,active.retries+1);throw Error(n+' of 3 correct. Check your work and try again.')}
+     endDrill('solved',active.retries?'other':'none')
+   }
+   if(form.id==='retire')endDrill(a.result,a.issue)
+   if(form.id==='importForm'){
+     const file=$('#file').files[0]
+     if(file&&file.size>3000000)throw Error('Choose a file smaller than 3 MB.')
+     const rows=E.parse(file?await file.text():a.csv,state.mine.rows)
+     if(!panel.open||!form.isConnected)return
+     if(!state.mine.rows.length){state.mine.baseline=Date.now();state.mine.goal=E.suggest(rows)}
+     state.mine.rows.push(...rows);state.mode='mine';view=0;filter=source='all';page=0
+     update('Imported '+rows.length+' attempts into My profile.')
+   }
+ }catch(err){if($('.error'))$('.error').textContent=err.message}
+})
+root.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cmd]')
+ if(!b)return
+ const v=b.dataset.val,i=+v
+ switch(b.dataset.cmd){
+ case 'simulate':simulate();break
+ case 'close':panel.close();break
+ case 'dismiss':notice='';render();break
+ case 'view':view=i;notice='';render();break
+ case 'prev':page=Math.max(0,page-1);render();break
+ case 'next':page++;render();break
+ case 'goal':modal('Choose a goal',`<form id="goal"><label>Target topic<select name="goal">${tags(topics,d.goal)}</select></label><p>Suggested focus based on missed attempts · ${btn('target',name(E.suggest(d.rows)),E.suggest(d.rows),'link')}</p>${action('Build path')}</form>`);break
+ case 'target':chooseGoal(i);break
+ case 'detail':details(i);break
+ case 'profile':modal('Training profiles',`<p>Demo results are synthetic. Your own attempts are stored separately.</p><div class="group">${btn('switch','Demo · '+state.demo.rows.length,'demo',state.mode==='demo'?'solid':'')}${btn('switch','My profile · '+state.mine.rows.length,'mine',state.mode==='mine'?'solid':'')}</div><div class="group bottom">${btn('export','Export current CSV')}${btn('reset','Reset demo')}</div>`);break
+ case 'reset':modal('Restore sample data?',`<p>This removes changes made to the demo only. My profile stays intact.</p>${btn('restore','Restore demo','','solid')}`);break
+ case 'restore':undo=null;state.demo=E.demo();switchProfile('demo');break
+ case 'switch':switchProfile(v);break
+ case 'log':log();break
+ case 'start':start(i);break
+ case 'stop':active.assisted=$('#drill').elements.assisted.checked;modal('End this drill',`<form id="retire"><label>Outcome<select name="result">${tags({failed:'Unsolved',abandoned:'Abandoned'},'failed')}</select></label><label>Main issue<select name="issue">${tags(E.issues,'other')}</select></label>${action('Record result')}</form>`);break
+ case 'baseline':modal('Set comparison baseline',`<form id="base"><label>When did the plan begin?<input type="datetime-local" name="time" value="${stamp(d.baseline)}" required></label>${action('Compare results')}</form>`);break
+ case 'import':importForm();break
+ case 'example':$('#file').value='';$('#importForm').elements.csv.value=E.csv(E.demo().rows.slice(-9));break
+ case 'template':download('pathwise-template.csv',E.csv(E.demo().rows.slice(-9)));break
+ case 'export':download('pathwise-'+state.mode+'.csv',E.csv(d.rows));break
+ case 'method':modal('How Pathwise works',`<h3>Evidence over time</h3><p>Each topic starts with one virtual success and one miss. Attempt weights halve every 45 days. Recent, independent solves near the topic rating earn the most credit. Extra time, retries, help and lower difficulty reduce it. Abandoning earns zero. Unsolved attempts earn limited credit.</p><p>Overall mastery averages the assessed topics. The trend rebuilds this estimate for each date, so the topic mix may change.</p><h3>Diagnosing gaps</h3><p>Concepts use outcomes and reported issues. Implementation discounts retries. Independence measures unassisted successes across all attempts. The first incomplete prerequisite becomes the focus. These signals suggest possible gaps and do not prove a cause.</p><h3>Fair play</h3><p>Practice and finished contests only. Contest end times are self-reported and checked against the device clock. Drills verify numeric outputs locally. No live feeds, solution generation or code submission.</p>`);break
+ case 'save':download('index.html',standalone(),'text/html');break
+ }
+})
+function standalone(){
+ const css=document.getElementById('pw-style').textContent
+ return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pathwise · Competitive programming</title><style id="pw-style">'+css+'</style><body style="margin:0;background:#f7f8fb">'+shell()+'<script>'+trainingModel.toString()+'\n'+shell.toString()+'\n'+pathwiseApp.toString()+'\npathwiseApp(trainingModel())<'+'/script></body></html>'
+}
+render()
+
+}
+pathwiseApp(trainingModel())
+</script></body></html>
