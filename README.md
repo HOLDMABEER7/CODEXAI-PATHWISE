@@ -1,5 +1,5 @@
 # Pathwise and AlgoTrail
-
+<!-- Pathwise and AlgoTrail documentation -->
 Find out what to practise next in competitive programming. Both apps use your results to find gaps, recommend a difficulty level and show which skills to work on first.
 
 | Choose | Best for | Get started |
