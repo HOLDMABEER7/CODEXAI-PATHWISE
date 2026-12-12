@@ -4,16 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Find gaps in your competitive programming skills. Study 24 topics, practise with 48 original drill types and measure your progress.">
-<meta name="theme-color" content="#6041d9">
+<meta name="theme-color" content="#d20e62">
 <title>Pathwise · Competitive programming coach</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%236443dd'/%3E%3Cpath d='M8 29L17 11L21 19M16 29L24 13L32 29' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23d20e62'/%3E%3Cpath d='M8 29L17 11L21 19M16 29L24 13L32 29' fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'/%3E%3C/svg%3E">
 <style id="pw-style">
 *{box-sizing:border-box}
-body{margin:0;background:#f6f7fc}
+body{margin:0;background:#fff7fa}
 :root{font-family:Inter,system-ui,sans-serif}
 [hidden]{display:none!important}
-#pathwise{--ink:#191d35;--sub:#626981;--line:#e3e5ef;--bg:#f6f7fc;--white:#fff;--accent:#5c40d4;--soft:#efecff;--plot:#7653f2;--mint:#dff7ef;--green:#08795d;--peach:#fff0df;--orange:#a85417;--wire:#acb2ca;--sky:#e7f1ff;--blue:#2267bf;--pink:#ffebf3;--rose:#b83e70;--lilac:#f6e9ff;--plum:#8c42b2;color-scheme:light;min-height:100vh;background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.48;letter-spacing:-.015em;container-type:inline-size}
-#pathwise.dark{--bg:#11131f;--white:#1c1f31;--ink:#f6f5ff;--sub:#bec1d6;--line:#33384f;--soft:#352d5b;--accent:#baaaff;--plot:#ab8ffe;--green:#71e1bf;--mint:#163e39;--orange:#ffbf82;--peach:#432f23;--wire:#717995;--sky:#203656;--blue:#98c6ff;--rose:#ff9bc3;--pink:#462739;--lilac:#372747;--plum:#dcacff;color-scheme:dark}
+#pathwise{
+ --brand:#d20e62;--pressed:#a5094b;--ink:#2b1922;--sub:#6e5963;--line:#efdfe6;
+ --bg:#fff7fa;--white:#fff;--accent:#b60851;--soft:#ffe4ef;--plot:var(--brand);
+ --wire:#bd9ba9;--contrast:#661037;--alert:#8f153e;--graph:#fff7fa;
+ color-scheme:light;min-height:100vh;background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.48;letter-spacing:-.015em;container-type:inline-size
+}
+#pathwise.dark{
+ --bg:#171015;--white:#241a20;--ink:#fff5f8;--sub:#d7bdc9;--line:#49343e;
+ --soft:#512239;--accent:#ff8dbd;--plot:#ff67a7;--wire:#977682;
+ --contrast:#ffc6de;--alert:#ff9db9;--graph:#1c1419;color-scheme:dark
+}
+::selection{color:white;background:#88063e}
 .limit{width:min(91%,1216px);margin:auto}
 header{background:var(--white);border-bottom:1px solid var(--line)}
 header .limit,nav,.row,.group,.brand,.this,.meta,.eyebrow,.pill,.score,.toolbar,.lesson-actions,.advice,.search,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -24,10 +34,10 @@ button,select{cursor:pointer;font-weight:700;font-size:.875rem;transition:backgr
 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.45;min-height:41px}
 button:disabled{cursor:default}
 button:not(:disabled):hover{color:var(--accent);background:var(--soft);border-color:transparent}
-button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid #9577f6;outline-offset:3px}
-button.solid{background:linear-gradient(115deg,#714ff0,#5a3ad1);border:1px solid #633ee1;color:white;box-shadow:0 3px 7px #583bbb24;padding-inline:17px}
-button.solid:not(:disabled):hover{background:#4f2fcc;color:white;box-shadow:0 4px 12px #4c2bb52e}
-select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:35px;max-width:100%}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,select:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button.solid{background:var(--brand);border-color:var(--brand);color:white;padding-inline:17px}
+button.solid:not(:disabled):hover{background:var(--pressed);border-color:var(--pressed);color:white}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23d20e62' stroke-width='2'/%3E%3C/svg%3E");background-position:right 13px center;background-repeat:no-repeat;padding-right:35px;max-width:100%}
 button.brand,button.brand:not(:disabled):hover{border:none;background:none;color:var(--ink);padding:0;font-size:1.55rem;letter-spacing:-.06em;font-weight:700;gap:10px}
 button.link,nav button,button.icon{color:var(--accent);background:none;border:0;padding:4px 0;min-height:30px}
 button.icon{width:36px;height:36px;color:var(--sub);flex:none}
@@ -49,44 +59,41 @@ p{margin:14px 0;color:var(--sub);line-height:1.6}
 small,.sub{display:block;color:var(--sub);font-size:.82rem;font-weight:400;letter-spacing:-.01em}
 .sub{font-size:.875rem}
 .duo{display:grid;grid-template-columns:minmax(0,1.265fr) minmax(0,1fr);gap:20px}
-section{min-width:0;padding:23px 25px;background:var(--white);border:1px solid var(--line);border-radius:19px;box-shadow:0 2px 4px #26265103,0 5px 16px #26265103}
-.hero{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;padding:30px 32px;min-height:292px;background:#f0edff;color:#252144;border-color:#e3ddfe}
-.art{position:absolute;z-index:-1;inset:0 0 0 auto;width:82%;height:100%}
-.art svg{height:100%;width:100%}
-.art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f0edff 0%,#f0edffdb 19%,transparent 56%)}
-.copy{width:66%;max-width:378px}
-.eyebrow{font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#5a3bc9;gap:8px}
-.hero h2{font-size:clamp(2.15rem,3.6cqw,2.85rem);margin:11px 0 8px;color:#201942;line-height:1.1;overflow-wrap:anywhere;letter-spacing:-.048em}
-.hero h2.long{font-size:clamp(1.77rem,2.5cqw,2.3rem)}
-.hero p{color:#534f70;max-width:305px;margin:10px 0 16px;font-size:1rem;line-height:1.45;text-wrap:pretty}
-.hero p b{font-weight:700;color:#3c345c}
-.hero .link,.hero .link:not(:disabled):hover{color:#5738be;text-shadow:0 0 6px #f0edff}
-.hero .group{gap:19px}
+section{min-width:0;padding:23px 25px;background:var(--white);border:1px solid var(--line);border-radius:19px}
+.hero{isolation:isolate;position:relative;overflow:hidden;display:flex;align-items:center;padding:30px 32px;min-height:292px;background:var(--brand);color:white;border-color:var(--brand)}
+.art{position:absolute;z-index:-1;inset:0 0 0 auto;width:56%;height:100%;pointer-events:none}
+.art svg{display:block;height:100%;width:100%}
+.copy{width:62%;max-width:359px}
+.eyebrow{font-size:.77rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:white;gap:8px}
+.hero h2{font-size:clamp(2.15rem,3.6cqw,2.85rem);margin:11px 0 8px;color:white;line-height:1.1;overflow-wrap:anywhere;letter-spacing:-.048em}
+.hero h2.long{font-size:clamp(1.77rem,2.5cqw,2.3rem);max-width:286px}
+.hero p{color:white;max-width:300px;margin:10px 0 16px;font-size:1rem;line-height:1.45;text-wrap:pretty}
+.hero p b{font-weight:700}
+.hero .link,.hero .link:not(:disabled):hover{color:white;background:var(--brand)}
+.hero .group{gap:17px}
 .hero .solid .ic{fill:currentColor;stroke-width:1}
-.hero .solid{min-height:45px}
-.meta{font-size:.865rem;gap:7px;color:#484264;font-weight:400;margin:0 0 22px}
-.meta i{display:block;width:3px;height:3px;border-radius:50%;background:#928eaa;margin:0 4px}
-.meta .ic{color:#605196}
+.hero .solid{min-height:45px;color:var(--pressed);background:white;border-color:white}
+.hero .solid:not(:disabled):hover{background:#ffe4ef;border-color:#ffe4ef;color:#86033b}
+.hero button:focus-visible{outline:3px solid white}
+.meta{font-size:.865rem;gap:7px;color:white;font-weight:400;margin:0 0 22px}
+.meta i{display:block;width:3px;height:3px;border-radius:50%;background:white;margin:0 4px}
 .segments{background:var(--bg);border-radius:10px;display:inline-flex;padding:3px;align-items:center}
 .segments button{background:none;color:var(--sub);min-height:30px;height:auto;padding:4px 10px;border-radius:8px;font-size:.815rem;border:1px solid transparent}
-.segments .chosen,.segments .chosen:not(:disabled):hover{background:var(--white);color:var(--accent);box-shadow:0 1px 3px #2820501c;border-color:var(--line)}
+.segments .chosen,.segments .chosen:not(:disabled):hover{background:var(--brand);color:white;border-color:var(--brand)}
 .trend{display:flex;flex-direction:column}
 .score{font-size:2.3rem;letter-spacing:-.055em;font-weight:700;margin:4px 0 6px}
 .pill{display:inline-flex;justify-content:center;gap:5px;font-weight:700;font-size:.765rem;letter-spacing:-.005em;color:var(--sub);background:var(--bg);padding:4px 10px;border-radius:20px}
-.success,.Mastered .pill,.s0{color:var(--green);background:var(--mint)}
-.amber,.s3{color:var(--orange);background:var(--peach)}
-.good{color:var(--green)!important}
-.s1,.Current .pill{background:var(--soft);color:var(--accent)}
-.s2{background:var(--sky);color:var(--blue)}
-.s4{background:var(--pink);color:var(--rose)}
-.s5{background:var(--lilac);color:var(--plum)}
+.success,.Mastered .pill{color:var(--contrast);background:var(--soft)}
+.warning{color:var(--alert);background:var(--bg);outline:1px solid var(--line)}
+.good{color:var(--accent)}
+.pill.s1,.Current .pill,.symbol{background:var(--brand);color:white}
 .plot{position:relative;min-height:110px;flex:1;margin:12px 9px 31px 43px;cursor:crosshair;touch-action:pan-y}
 .plot svg{width:100%;height:100%;overflow:visible;position:absolute;inset:0}
 .gridline{position:absolute;height:1px;border-top:1px dashed var(--line);width:100%}
 .gridline small{position:absolute;right:calc(100% + 10px);transform:translateY(-50%);font-size:.775rem}
 .tick{position:absolute;top:calc(100% + 12px);width:100%;display:flex;justify-content:space-between;gap:5px}
 .tick small{font-size:.77rem}
-.end{display:block;position:absolute;right:0;transform:translate(50%,-50%);width:12px;height:12px;background:var(--plot);border:2px solid var(--white);border-radius:50%;box-shadow:0 0 0 5px #7656ec25}
+.end{display:block;position:absolute;right:0;transform:translate(50%,-50%);width:12px;height:12px;background:var(--plot);border:2px solid var(--white);border-radius:50%;box-shadow:0 0 0 4px var(--soft)}
 #tooltip{position:absolute;z-index:1;pointer-events:none;white-space:nowrap;font-size:.8rem;font-weight:700;border-radius:7px;color:var(--white);background:var(--ink);padding:6px 10px;transform:translate(-50%,calc(-100% - 10px))}
 .metrics,.facts{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}
 .metrics>div{display:flex;gap:15px;align-items:center;padding:0 11%;border-left:1px solid var(--line)}
@@ -100,13 +107,13 @@ section{min-width:0;padding:23px 25px;background:var(--white);border:1px solid v
 .step small,.task small{margin-top:3px}
 .mark{background:var(--bg);width:31px;height:31px;border-radius:50%;font-size:.875rem;color:var(--sub)}
 .step:not(:last-child) .mark:after{content:"";position:absolute;left:20px;top:calc(50% + 17px);height:calc(100% - 33px);border-left:2px dashed var(--line)}
-.Mastered .mark{background:#1fa881;color:white}
-.Current .mark{background:#7151eb;color:white;box-shadow:0 0 0 5px #815cff21}
+.Mastered .mark{background:var(--soft);color:var(--accent)}
+.Current .mark{background:var(--brand);color:white;box-shadow:0 0 0 4px var(--soft)}
 .Current{color:var(--accent)}
 .topic{grid-template-columns:minmax(0,1.15fr) minmax(52px,1fr) 43px;font-size:.89rem;padding:12px 3px}
 .topic b{text-align:right}
 .track{display:block;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
-.track i{display:block;height:100%;background:linear-gradient(90deg,#987bff,#7050e3);border-radius:inherit}
+.track i{display:block;height:100%;background:var(--plot);border-radius:inherit}
 .task{font-size:.94rem;padding:16px 5px;min-height:80px}
 .tasks .task+.task{border-top:1px solid var(--line);border-radius:0}
 .task .symbol,.course .symbol{width:40px;height:40px;border-radius:12px}
@@ -120,11 +127,12 @@ section{min-width:0;padding:23px 25px;background:var(--white);border:1px solid v
 .advice{align-items:flex-start;flex-wrap:nowrap;background:var(--soft);gap:9px}
 .advice .ic{margin-top:2px;color:var(--accent)}
 .scroll{overflow:auto;max-width:100%}
-.graphbox{border-radius:14px;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/16px 16px;border:1px solid var(--line);padding:8px}
+.graphbox{border-radius:14px;background:var(--graph);border:1px solid var(--line);padding:8px}
 .map{position:relative;margin:auto}
 .node{position:absolute;width:174px;height:76px;padding:5px;border-radius:12px;display:flex;flex-direction:column;gap:3px;line-height:1.25}
 .route{border:2px solid var(--plot)}
-.now{background:var(--soft);color:var(--accent)}
+.node.now,.node.now:not(:disabled):hover{background:var(--brand);border-color:var(--brand);color:white}
+.now small{color:white}
 table{border-collapse:collapse;width:100%;font-size:.875rem;margin:12px 0}
 th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;overflow-wrap:break-word;font-variant-numeric:tabular-nums}
 .scroll table{min-width:850px}
@@ -133,8 +141,12 @@ th{font-weight:700;color:var(--sub)}
 .compare td:not(:first-child),.compare th:not(:first-child){text-align:right;white-space:nowrap}
 .calendar{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:5px;margin:20px auto 12px}
 .square{border:none;min-height:0;display:block;border-radius:4px;padding:0;height:26px}
-.heat0{background:var(--line)}.heat1{background:#d1c4fc}.heat2{background:#ad91ff}.heat3{background:#805df4}.heat4{background:#4d29c1}
-button.square:not(:disabled):hover{outline:2px solid var(--accent);background:var(--soft)}
+/* A single ink for all days. Bar height encodes one, two, three or four-plus attempts. */
+.square{position:relative;overflow:hidden;background:var(--soft)}
+.square.heat0{background:var(--line)}
+.square::after{content:"";position:absolute;inset:auto 0 0;height:var(--amount,0%);background:var(--plot)}
+.heat1{--amount:25%}.heat2{--amount:50%}.heat3{--amount:75%}.heat4{--amount:100%}
+button.square:not(:disabled):hover{outline:2px solid var(--accent);outline-offset:1px}
 .legend{gap:4px}.legend i{width:13px;height:13px}
 .toolbar{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto auto}
 label.search{margin:0;display:flex;flex-wrap:nowrap;gap:0;position:relative}
@@ -149,9 +161,9 @@ label.search{margin:0;display:flex;flex-wrap:nowrap;gap:0;position:relative}
 .lesson-actions button{min-height:36px;padding-block:6px}
 .empty{text-align:center;padding:32px;margin-top:14px}
 footer{padding:4px 0 26px}
-dialog{width:min(94%,578px);max-width:94%;max-height:92dvh;overflow:auto;background:var(--white);color:var(--ink);padding:25px;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 70px #14112c36;overscroll-behavior:contain}
+dialog{width:min(94%,578px);max-width:94%;max-height:92dvh;overflow:auto;background:var(--white);color:var(--ink);padding:25px;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 70px #31091b33;overscroll-behavior:contain}
 body:has(dialog[open]){overflow:hidden}
-dialog::backdrop{background:#16143175;backdrop-filter:blur(4px)}
+dialog::backdrop{background:#20081380;backdrop-filter:blur(4px)}
 .modal-title{margin-bottom:12px;flex-wrap:nowrap}
 .modal-title h2{font-size:1.42rem;outline:none}
 label{display:grid;gap:6px;font-size:.875rem;font-weight:700;margin-top:14px;min-width:0}
@@ -159,27 +171,28 @@ label{display:grid;gap:6px;font-size:.875rem;font-weight:700;margin-top:14px;min
 .case{display:grid;grid-template-columns:1fr 112px;align-items:center;background:var(--bg);padding:9px 12px;border-radius:10px}
 code{color:var(--ink);white-space:normal;overflow-wrap:anywhere;font:500 .955rem/1.55 ui-monospace,monospace}
 .check{display:flex;align-items:center;gap:8px}
-.check input{width:16px;height:16px;accent-color:#6749e4}
+.check input{width:16px;height:16px;accent-color:var(--brand)}
 input,textarea,label select{width:100%;font-weight:400;font-size:1rem;max-width:100%}
 .bottom{margin-top:22px;justify-content:flex-end}
 .facts{gap:9px;background:var(--bg);padding:14px;border-radius:10px}
 .notice{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border-radius:12px;padding:9px 16px;font-size:.92rem}
-.error{color:var(--orange);margin-top:10px}
+.error{color:var(--alert);margin-top:10px}
 .error:empty{display:none}
 summary{margin:10px 0;cursor:pointer}
 .summary{margin-top:12px;overflow-wrap:anywhere}
 .answers{display:grid;gap:10px;margin:20px 0}
 .option{display:grid;grid-template-columns:25px 1fr 20px;justify-content:stretch;text-align:left;font-weight:400;min-height:56px;font-size:1rem}
 .option b{color:var(--sub)}
-.option.correct{color:var(--green);background:var(--mint);border-color:var(--green)}
-.option.incorrect{color:var(--orange);background:var(--peach);border-color:var(--orange)}
+.option.correct{color:white;background:var(--brand);border-color:var(--brand)}
+.option.correct b{color:white}
+.option.incorrect{color:var(--alert);background:var(--bg);border-color:var(--alert)}
 @container(max-width:1120px){
  .limit{width:94%}
  .metrics>div{padding:0 8%;gap:10px}
  .hero{padding:24px}.copy{width:74%}
  .duo,main{gap:16px}section{padding:20px}
- .hero .group{gap:12px}.hero .link{background:#f0edffd6;border-radius:5px;padding:6px}
- .art{width:76%}.art:after{background:linear-gradient(90deg,#f0edff 8%,#f0edffba 34%,transparent 62%)}
+ .hero .group{gap:10px}.hero .link{padding:5px}
+ .art{width:50%}
  nav{gap:17px}
  .library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .segments button{padding-inline:8px}
@@ -206,7 +219,7 @@ summary{margin:10px 0;cursor:pointer}
  .metrics{grid-template-columns:1fr 1fr;gap:18px 0}
  .metrics>div:nth-child(3){border:0}
  .metrics>div{padding:0 10%}
- .art{width:78%}
+ .art{width:55%}
  h1{font-size:1.7rem}
  main{padding-top:22px}
  .hero .solid{padding-inline:17px}
@@ -222,13 +235,12 @@ summary{margin:10px 0;cursor:pointer}
  .course{padding:19px}
  .group{gap:8px}
  .brand svg{width:31px;height:31px}
- .hero{padding:24px 21px 115px}
+ .hero{padding:24px 21px 159px}
  .hero h2{font-size:2.17rem}
  .hero .copy{width:100%}
- .hero .art{width:100%;height:61%;top:auto}
- .hero .art:after{background:linear-gradient(#f0edff,transparent 44%),linear-gradient(90deg,#f0edff 0,transparent 75%)}
+ .hero .art{width:100%;height:163px;top:auto}
  .hero .meta{margin-bottom:16px}
- .hero .link{background:#f0edffed;padding:7px}
+ .hero .link{padding:6px}
  .symbol{width:37px;height:37px;border-radius:11px}
  .metrics>div{padding:0 7%}
  .metrics strong{font-size:1.25rem}
@@ -271,6 +283,8 @@ summary{margin:10px 0;cursor:pointer}
 }
 @container(max-width:370px){
  .profile .ic:first-child,.metrics .symbol{display:none}
+ button.brand{font-size:1.14rem;gap:5px}.brand svg{width:28px;height:28px}
+ header .limit{gap:8px}.profile{gap:4px;padding-inline:8px}
  .segments button{padding-inline:5px}
  .title .group{gap:6px}
  .title .group>button{font-size:.8rem;padding:8px}
@@ -428,7 +442,7 @@ SOFTWARE.
 -->
 </head><body>
 <div id="pathwise">
- <header><div class="limit"><button class="brand" data-cmd="view" data-val="0"><svg aria-hidden="true" width="37" height="37" viewBox="0 0 40 40"><defs><linearGradient id="logo" x2="0.9" y2="1"><stop stop-color="#9a74ff"/><stop offset="1" stop-color="#5135dc"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#logo)"/><path d="M8 29L17 11L21 19M16 29L24 13L32 29" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.1"/><circle cx="25" cy="26" r="2.5" fill="#ffc77a"/></svg>Pathwise</button>
+ <header><div class="limit"><button class="brand" data-cmd="view" data-val="0"><svg aria-hidden="true" width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="var(--brand)"/><path d="M8 29L17 11L21 19M16 29L24 13L32 29" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.1"/><circle cx="25" cy="26" r="2.5" fill="#fff"/></svg>Pathwise</button>
  <nav aria-label="Primary"></nav><div class="group" id="actions"></div></div></header>
  <main class="limit"></main>
  <footer class="limit row"><small></small><div class="group"><button class="link" data-cmd="method">How it works</button><button class="link" data-cmd="save">Download app</button></div></footer>
@@ -884,6 +898,7 @@ function iconSet(){
 }
 }
 function ridge(){
+ // The sky is the focus panel itself. All shapes use solid inks.
  function grove(x,y,count,h,color,slope){
   let g=''
   for(let j=0;j<count;j++){
@@ -892,40 +907,33 @@ function ridge(){
   }
   return g
  }
- return `<svg aria-hidden="true" viewBox="0 0 530 300" preserveAspectRatio="xMaxYMax slice">
- <defs><linearGradient id="pwsky" x2="0" y2="1"><stop stop-color="#d7caff"/><stop offset=".5" stop-color="#fbe3ef"/><stop offset="1" stop-color="#f7c9b1"/></linearGradient>
- <linearGradient id="pwmt" x2=".2" y2="1"><stop stop-color="#af9dfc"/><stop offset="1" stop-color="#6551c7"/></linearGradient>
- <linearGradient id="pwmist"><stop stop-color="#f0edff"/><stop offset=".18" stop-color="#f0edff" stop-opacity=".98"/><stop offset=".66" stop-color="#f0edff" stop-opacity="0"/></linearGradient>
- <path id="pwpine" d="M0-100l-9 29 5-2-11 23 6-3-10 22 9-4-16 27 23-4V2h6v-14l23 4-16-27 9 4-10-22 6 3-11-23 5 2Z"/></defs>
- <rect width="530" height="300" fill="url(#pwsky)"/>
- <circle cx="315" cy="118" r="48" fill="#fff5d9"/>
- <g fill="#fff" opacity=".67"><path d="M75 111q35-7 51-6 22-19 42-9 15-7 26 8l52 7Z"/><path d="M425 73l37-3q13-14 24-8 7-6 18 0l26 3v8Z"/><path d="M220 126l46-5 31 2 26-1 22 4Z"/></g>
- <path d="M230 61q5-1 9 4 2-6 9-6M253 45q4-1 6 3 4-4 7-3M265 73q4-1 6 2 3-4 6-4" fill="none" stroke="#7256a7" stroke-linecap="round" stroke-width="1.6"/>
- <path fill="#c6b8f1" d="M0 160l77-22 21 18 37-28 32 20 16-11 59 31 45-22 42 30 53-38 22 11 48-32 26 11 52-40v212H0Z"/>
- <path fill="#ab99ed" d="M0 215l50-23 58-6 36-32 14 9 44-47 38 37 8-4 44 38 55-2 57-20 45-24 28 17 53-32v174H0Z"/>
- <path fill="#f1eaff" d="M163 158l39-42 38 37-28-15-2 10-8-19-7 10-1-4Z"/>
- <path fill="url(#pwmt)" d="M91 300l79-67 53-11 24-30 12 2 29-31 13 2 58-50 14-6 34-42 24 30 10 4 35 42 21 10 33 25v122Z"/>
- <path fill="#6953c8" d="M407 67l24 30 10 4 35 42 21 10 33 25v122H290l47-56 14-32 31-25 6-27 23-37-9-16Z"/>
- <path fill="#eee8ff" d="M335 136l24-21 14-6 34-42 24 30 10 4 28 34-35-25-8-2-15-20-3 15-5-10-23 32 3-17-17 14-2-3Z"/>
- <path fill="#bfaafa" d="M391 124l-20 34-40 25 22-28 14-6Z"/>
- <path d="M406 69V24" stroke="#3a316d" stroke-width="3" stroke-linecap="round"/>
- <path fill="#ff674d" d="M407 25q10-6 23 0t23 1l-7 10 8 8q-10 5-24-1t-23 0Z"/>
- <path fill="#5744ad" d="M179 300l72-50 51-7 104-37 61-37 63 2v129Z"/>
- ${grove(415,225,25,.29,'#5744ad',-2.25)}
- <path fill="#7d6ada" d="M0 278l126-67 102 26 56-16 61 4 91-14 94 58v31H0Z"/>
- ${grove(82,215,40,.4,'#8f7ad8',1.9)}
- <path fill="#8f7ad8" d="M0 220l82-14 197 81 22 13H0Z"/>
- <path d="M202 303Q235 279 304 268T336 236C301 223 290 210 340 201S420 180 383 163 387 135 400 106" stroke="#fff" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 8"/>
- ${[[279,272],[315,220],[393,182],[378,141]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===1?8:6}" fill="${i===1?'#ff814c':'#795fcd'}" stroke="white" stroke-width="3"/>`).join('')}
- <path fill="#403393" d="M330 300l72-52 128-42v94Z"/>${grove(381,275,31,.53,'#403393',-2)}
- <path fill="#302475" d="M375 300l155-63v63Z"/>${grove(405,300,26,.55,'#302475',-2)}
- <use href="#pwpine" transform="translate(501 263) scale(1.42)" fill="#302475"/><use href="#pwpine" transform="translate(463 270) scale(.98)" fill="#302475"/>
- <rect width="530" height="300" fill="url(#pwmist)"/></svg>`
+ return `<svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax meet">
+ <defs><path id="pwpine" d="M0-100l-9 29 5-2-11 23 6-3-10 22 9-4-16 27 23-4V2h6v-14l23 4-16-27 9 4-10-22 6 3-11-23 5 2Z"/></defs>
+ <circle cx="196" cy="119" r="50" fill="#fff2f6"/>
+ <path fill="#ff9fc5" d="M95 122l27-4 12 1q8-10 16-5 14-21 30-2l11 1 6 5 25 4ZM322 74l26-3q6-9 14-5 13-17 24 1l14 3v4Z"/>
+ <path d="M96 73q5-1 9 4 2-6 9-6M124 54q5-1 9 4 3-6 8-6M136 83q3-1 6 3 3-5 7-4" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2"/>
+ <path fill="#fa609e" d="M56 300l41-70 32-24 27-37 12 4 34-32 47 38 65-42 14 6 26-26 12 5 34-28v206Z"/>
+ <path fill="#ff9fc5" d="M107 224l22-18 27-37 12 4 34-32-12 25-22 16-10-3-20 34Z"/>
+ <path fill="#ff80b2" d="M4 300l71-26 46-36 20-7 33-39 13-2 30-39 12-1 32-39 12-4 34-46 24 35 10 5 35 42 16 8 8 14v135Z"/>
+ <path fill="#ac084b" d="M307 61l24 35 10 5 35 42 16 8 8 14v135H185l37-59 29-25 14-35 28-33 10-24-6-11Z"/>
+ <path fill="#fff" d="M232 146l29-35 12-4 34-46 24 35 10 5 30 36-28-19-13-1-19-34-4 23-8-10-20 29 4-18-17 15-3-4Z"/>
+ <path fill="#ffbed7" d="M286 126l-20 33-39 27 21-29 13-7Z"/>
+ <path d="M307 62V17" stroke="#580e32" stroke-width="3.5" stroke-linecap="round"/>
+ <path fill="white" d="M309 18q13-6 25 0t26 1l-8 11 9 10q-11 5-27-1t-25 0Z"/>
+ <path fill="#790b3a" d="M84 300l72-41 64-11 58-33 50-7 72-30v122Z"/>
+ ${grove(306,219,21,.33,'#790b3a',-1.85)}
+ <path fill="#ee367f" d="M2 300l55-7 77-23 43-26 45-21 39 1 57-12 82 38v50Z"/>
+ <path d="M91 304Q132 273 188 267T224 234C189 221 184 205 234 196S312 174 279 156 287 131 298 111" stroke="#fff" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="4 8"/>
+ ${[[155,273],[210,227],[289,175],[275,140]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===1?8:5.5}" fill="${i===1?'#60062c':'var(--brand)'}" stroke="white" stroke-width="3"/>`).join('')}
+ <path fill="#790b3a" d="M191 300l61-35 55-14 93-44v93Z"/>${grove(250,273,32,.4,'#790b3a',-2)}
+ <path fill="#500b2b" d="M227 300l83-25 90-36v61Z"/>${grove(271,293,27,.48,'#500b2b',-2)}
+ <use href="#pwpine" transform="translate(379 270) scale(1.38)" fill="#500b2b"/><use href="#pwpine" transform="translate(348 271) scale(.89)" fill="#500b2b"/>
+ </svg>`
 }
 
 function shell(){
  return `<div id="pathwise">
- <header><div class="limit"><button class="brand" data-cmd="view" data-val="0"><svg aria-hidden="true" width="37" height="37" viewBox="0 0 40 40"><defs><linearGradient id="logo" x2="0.9" y2="1"><stop stop-color="#9a74ff"/><stop offset="1" stop-color="#5135dc"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#logo)"/><path d="M8 29L17 11L21 19M16 29L24 13L32 29" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.1"/><circle cx="25" cy="26" r="2.5" fill="#ffc77a"/></svg>Pathwise</button>
+ <header><div class="limit"><button class="brand" data-cmd="view" data-val="0"><svg aria-hidden="true" width="37" height="37" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="var(--brand)"/><path d="M8 29L17 11L21 19M16 29L24 13L32 29" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.1"/><circle cx="25" cy="26" r="2.5" fill="#fff"/></svg>Pathwise</button>
  <nav aria-label="Primary"></nav><div class="group" id="actions"></div></div></header>
  <main class="limit"></main>
  <footer class="limit row"><small></small><div class="group"><button class="link" data-cmd="method">How it works</button><button class="link" data-cmd="save">Download app</button></div></footer>
@@ -1020,13 +1028,13 @@ function chart(){
    chartIndex=span-1
    graph=`<div class="plot" tabindex="0" role="slider" aria-label="Daily mastery" aria-valuemin="0" aria-valuemax="${span-1}" aria-valuenow="${span-1}" aria-valuetext="${date(now)}, ${pct(m.overall)}">
     ${[min,(min+max)/2,max].map(n=>`<div class="gridline" style="top:${y(n)}%"><small>${pct(n)}</small></div>`).join('')}
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#8567ff" stop-opacity=".34"/><stop offset="1" stop-color="#8567ff" stop-opacity=".025"/></linearGradient></defs>
-    <path d="${line}L100 100L${pts[0].x} 100Z" fill="url(#fade)"/><path d="${line}" fill="none" stroke="var(--plot)" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="${line}L100 100L${pts[0].x} 100Z" fill="var(--soft)"/><path d="${line}" fill="none" stroke="var(--plot)" stroke-width="2.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
     <span class="end" style="top:${y(m.overall)}%"></span><div id="tooltip" hidden></div>
     <div class="tick">${[0,.25,.5,.75,1].map(k=>`<small>${date(chartDates[Math.round(k*(span-1))].time)}</small>`).join('')}</div></div>`
  }
  return `<section class="trend"><div class="row"><h2>Mastery trend</h2><div class="segments" aria-label="Period">${[7,30,90].map(k=>btn('span',k+'D',k,k===span?'chosen':'',k+' days',`aria-pressed="${k===span}"`)).join('')}</div></div>
- <div class="score">${pct(m.overall)} ${diff?`<span class="pill ${diff>0?'success':'amber'}">${ic(diff>0?'TrendingUp':'TrendingDown',15)}${signed(diff)} pts</span>`:''}</div>${graph}</section>`
+ <div class="score">${pct(m.overall)} ${diff?`<span class="pill ${diff>0?'success':'warning'}">${ic(diff>0?'TrendingUp':'TrendingDown',15)}${signed(diff)} pts</span>`:''}</div>${graph}</section>`
 }
 function showTip(idx){
  const area=$('.plot'),tip=$('#tooltip')
@@ -1082,7 +1090,7 @@ function reviewList(){
  const later=ids.filter(i=>i!==f&&m.by[i].due&&!due.includes(i)).sort((a,b)=>m.by[a].due-m.by[b].due)
  const items=[...due,...later].slice(0,3)
  return `<section><div class="row"><h2>Spaced review</h2>${btn('reviews',due.length?'See all due ('+due.length+')':'View schedule','','link')}</div>
- ${!items.length?'<p>After you practise another topic, its next review will appear here.</p>':`<div class="tasks">${items.map(i=>btn('detail',`<span class="symbol s${families.indexOf(lessons[i].group)}">${ic(topicIcons[i],20)}</span><span>${name(i)}<small>Last attempt · ${date(m.by[i].last)}</small></span><span class="pill ${due.includes(i)?'amber':''}">${due.includes(i)?'Due now':date(m.by[i].due)}</span>`,i,'task')).join('')}</div>`}</section>`
+ ${!items.length?'<p>After you practise another topic, its next review will appear here.</p>':`<div class="tasks">${items.map(i=>btn('detail',`<span class="symbol s${families.indexOf(lessons[i].group)}">${ic(topicIcons[i],20)}</span><span>${name(i)}<small>Last attempt · ${date(m.by[i].last)}</small></span><span class="pill ${due.includes(i)?'warning':''}">${due.includes(i)?'Due now':date(m.by[i].due)}</span>`,i,'task')).join('')}</div>`}</section>`
 }
 function pathView(){
  return `<div class="duo">${hero()}<section><div class="row"><h2>Why this plan?</h2>${btn('detail','Inspect evidence',f,'link')}</div><p>${explain(f)}</p><p>${t.reason}</p><div class="advice">${ic('Lightbulb',20)}<span>${coachTip(f)}</span></div></section></div>
@@ -1132,7 +1140,7 @@ function map(){
    return `<path d="${route}" fill="none" stroke="${on?'var(--plot)':'var(--wire)'}" stroke-width="${on?2.6:1.5}" marker-end="url(#tip${+on})"/>`
  })).join('')
  return `<section><div class="row"><div><h2>${goalName()}</h2><small>${doneCount()} of ${m.steps.length} stages mastered</small></div><div class="group"><div class="segments">${btn('map','My path',0,mapAll?'':'chosen')}${btn('map','All 24',1,mapAll?'chosen':'')}</div>${btn('goal','Change goal')}</div></div>
- <p>Select a topic to see its evidence and prerequisites. Your route is highlighted in purple.</p>
+ <p>Select a topic to see its evidence and prerequisites. Your route is highlighted in pink.</p>
  <div class="scroll graphbox" tabindex="0" aria-label="Scrollable prerequisite graph"><div class="map" style="width:${width}px;height:${height}px"><svg width="${width}" height="${height}" aria-hidden="true"><defs>${[0,1].map(k=>`<marker id="tip${k}" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="${k?'var(--plot)':'var(--wire)'}"/></marker>`).join('')}</defs>${edges}</svg>
  ${list.map(i=>{const [x,y]=position(i),a=m.by[i];return btn('detail',name(i)+'<small>'+(a.n?pct(a.score)+' · '+(a.mastered?'Mastered':i===f?'Focus':'Practising'):'Unassessed')+'</small>',i,'node '+(m.steps.includes(i)?'route ':'')+(i===f?'now':''),'',`style="left:${x}px;top:${y}px"`)}).join('')}</div></div></section>
  <div class="duo">${pathList()}${mastery()}</div>`
@@ -1198,7 +1206,7 @@ function details(i){
 function reviews(){
  const list=ids.filter(i=>m.by[i].due&&i!==f).sort((i,j)=>m.by[i].due-m.by[j].due)
  modal('Review schedule',`<p>Topics outside your current focus return after 1, 2, 4, 7, 10 or 14 days. Each consecutive independent solve extends the interval. A miss or assisted solve resets it to one day.</p>
- ${list.length?list.map(i=>btn('pick',`<span class="symbol s1">${ic(topicIcons[i])}</span><span>${name(i)}<small>${m.by[i].streak} recent independent solves · ${m.by[i].interval}d interval</small></span><span class="pill ${m.reviews.includes(i)?'amber':''}">${m.reviews.includes(i)?'Due now':date(m.by[i].due)}</span>`,i,'task')).join(''):'<p>Practise more than one topic to start scheduling reviews.</p>'}`)
+ ${list.length?list.map(i=>btn('pick',`<span class="symbol s1">${ic(topicIcons[i])}</span><span>${name(i)}<small>${m.by[i].streak} recent independent solves · ${m.by[i].interval}d interval</small></span><span class="pill ${m.reviews.includes(i)?'warning':''}">${m.reviews.includes(i)?'Due now':date(m.by[i].due)}</span>`,i,'task')).join(''):'<p>Practise more than one topic to start scheduling reviews.</p>'}`)
 }
 function activity(rows){
  const days=Array.from({length:84},(_,k)=>{
@@ -1246,7 +1254,7 @@ function progress(){
    return `<div class="topic"><span>${n===1600?'1600+':n+'–'+(n+199)}<small>${a.solves} of ${a.n} solved</small></span>${bar(a.rate)}<b>${pct(a.rate)}</b></div>`}).join('')}</div></section></div>
  <div class="duo">${activity(rows)}${mistakes(rows)}</div>
  <section><div class="row"><h2>Attempt history (${rows.length})</h2>${btn('export',ic('Download',16)+'Export profile CSV','','link')}</div>
- ${!rows.length?'<p>No attempts match these filters.</p>':`<div class="scroll"><table><thead><tr>${['Problem','Date','Rating','Minutes','Retries','Result','Issue','Source'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.slice(10*page,10*page+10).map(a=>`<tr><td>${esc(a.problem)}<small>${name(a.topic)}</small></td><td>${date(a.time)}</td><td>${a.rating}</td><td>${a.minutes}</td><td>${a.retries}</td><td><span class="pill ${a.result==='solved'?'success':'amber'}">${E.results[a.result]}${a.assisted?' · assisted':''}</span></td><td>${E.issues[a.issue]}</td><td>${a.source}</td></tr>`).join('')}</tbody></table></div>
+ ${!rows.length?'<p>No attempts match these filters.</p>':`<div class="scroll"><table><thead><tr>${['Problem','Date','Rating','Minutes','Retries','Result','Issue','Source'].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.slice(10*page,10*page+10).map(a=>`<tr><td>${esc(a.problem)}<small>${name(a.topic)}</small></td><td>${date(a.time)}</td><td>${a.rating}</td><td>${a.minutes}</td><td>${a.retries}</td><td><span class="pill ${a.result==='solved'?'success':'warning'}">${E.results[a.result]}${a.assisted?' · assisted':''}</span></td><td>${E.issues[a.issue]}</td><td>${a.source}</td></tr>`).join('')}</tbody></table></div>
  <div class="row pages">${page?btn('prev','Previous'):'<span></span>'}<small>Page ${page+1} of ${pages}</small>${page+1<pages?btn('next','Next'):'<span></span>'}</div>`}</section>`
 }
 function render(){
