@@ -8,3 +8,4 @@ __pycache__/
 *.db
 *.db-*
 AlgoTrail.zip
+# Local SQLite and temporary files
